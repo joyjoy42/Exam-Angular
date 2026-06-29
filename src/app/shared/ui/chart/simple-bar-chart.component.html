@@ -1,0 +1,11 @@
+<div class="chart">
+  @for (item of data(); track item.label) {
+    <div class="chart__row">
+      <span class="chart__label">{{ item.label }}</span>
+      <div class="chart__track">
+        <div class="chart__bar" [style.width.%]="percentOf(item.value)" [style.background]="item.color"></div>
+      </div>
+      <span class="chart__value">{{ item.value | xof }}</span>
+    </div>
+  }
+</div>

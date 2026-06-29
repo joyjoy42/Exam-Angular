@@ -1,0 +1,31 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 7rem 1fr 8rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__track {
+    height: 10px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  &__bar {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.3s ease;
+  }
+
+  &__value {
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+}

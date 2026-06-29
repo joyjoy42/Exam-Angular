@@ -1,0 +1,44 @@
+<div class="dashboard">
+  <mat-card class="dashboard__balance">
+    <mat-card-header>
+      <mat-card-title>Solde actuel</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="dashboard__balance-amount">{{ balanceStore.balance() | xof }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="dashboard__chart">
+    <mat-card-header>
+      <mat-card-title>Revenus &amp; dépenses</mat-card-title>
+      <mat-card-subtitle>Cumul de l'historique des transactions</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      @if (loading()) {
+        <app-loader />
+      } @else {
+        <app-simple-bar-chart [data]="chartData()" />
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="dashboard__shortcuts">
+    <mat-card-header>
+      <mat-card-title>Actions rapides</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="dashboard__shortcuts-list">
+      <a mat-stroked-button routerLink="/transfer">
+        <mat-icon>send</mat-icon>
+        Transférer
+      </a>
+      <a mat-stroked-button routerLink="/bills/current">
+        <mat-icon>receipt_long</mat-icon>
+        Payer une facture
+      </a>
+      <a mat-stroked-button routerLink="/transactions">
+        <mat-icon>history</mat-icon>
+        Historique
+      </a>
+    </mat-card-content>
+  </mat-card>
+</div>

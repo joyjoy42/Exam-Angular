@@ -1,0 +1,23 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  align-items: start;
+
+  &__balance-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  &__shortcuts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    a {
+      justify-content: flex-start;
+      gap: 0.5rem;
+    }
+  }
+}
