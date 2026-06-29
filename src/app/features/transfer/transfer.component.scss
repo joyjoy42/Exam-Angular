@@ -1,0 +1,15 @@
+.transfer {
+  max-width: 480px;
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__error {
+    color: #b3261e;
+    font-size: 0.875rem;
+    margin: 0 0 0.5rem;
+  }
+}

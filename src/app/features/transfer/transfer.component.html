@@ -1,0 +1,59 @@
+<mat-card class="transfer">
+  <mat-card-header>
+    <mat-card-title>Transférer de l'argent</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="transfer__form">
+      <mat-form-field appearance="outline">
+        <mat-label>Numéro du destinataire</mat-label>
+        <input matInput formControlName="destination" placeholder="+221770000002" autocomplete="tel" />
+        @if (form.controls.destination.hasError('required')) {
+          <mat-error>Le numéro est requis</mat-error>
+        }
+        @if (form.controls.destination.hasError('phoneFormat')) {
+          <mat-error>Format invalide (8 à 15 chiffres)</mat-error>
+        }
+        @if (form.controls.destination.hasError('walletNotFound')) {
+          <mat-error>Aucun portefeuille pour ce numéro</mat-error>
+        }
+        @if (form.hasError('samePhone')) {
+          <mat-error>Le destinataire doit être différent de votre numéro</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Montant (XOF)</mat-label>
+        <input matInput type="number" formControlName="amount" min="0.01" step="1" />
+        @if (form.controls.amount.hasError('required')) {
+          <mat-error>Le montant est requis</mat-error>
+        }
+        @if (form.controls.amount.hasError('min')) {
+          <mat-error>Le montant doit être positif</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Description (optionnel)</mat-label>
+        <input matInput formControlName="description" />
+      </mat-form-field>
+
+      @if (errorMessage()) {
+        <p class="transfer__error">{{ errorMessage() }}</p>
+      }
+
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        [disabled]="form.invalid || form.pending || loading()"
+      >
+        @if (loading()) {
+          <app-loader [inline]="true" [diameter]="20" />
+        } @else {
+          Envoyer
+        }
+      </button>
+    </form>
+  </mat-card-content>
+</mat-card>

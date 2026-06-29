@@ -1,22 +1,87 @@
 @if (wallet(); as w) {
-  <mat-card class="wallet-detail">
-    <mat-card-header>
-      <mat-card-title>{{ w.phoneNumber | phoneFormat }}</mat-card-title>
-      <mat-card-subtitle>{{ w.code }}</mat-card-subtitle>
-    </mat-card-header>
-    <mat-card-content>
-      <dl class="wallet-detail__grid">
-        <dt>Email</dt>
-        <dd>{{ w.email }}</dd>
-        <dt>Solde</dt>
-        <dd>{{ w.balance | xof }}</dd>
-        <dt>Devise</dt>
-        <dd>{{ w.currency }}</dd>
-        <dt>Créé le</dt>
-        <dd>{{ w.createdAt | date: 'medium' }}</dd>
-      </dl>
-    </mat-card-content>
-  </mat-card>
+  <div class="wallet-detail-page">
+    <mat-card class="wallet-detail">
+      <mat-card-header>
+        <mat-card-title>{{ w.phoneNumber | phoneFormat }}</mat-card-title>
+        <mat-card-subtitle>{{ w.code }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <dl class="wallet-detail__grid">
+          <dt>Email</dt>
+          <dd>{{ w.email }}</dd>
+          <dt>Solde</dt>
+          <dd>{{ w.balance | xof }}</dd>
+          <dt>Devise</dt>
+          <dd>{{ w.currency }}</dd>
+          <dt>Créé le</dt>
+          <dd>{{ w.createdAt | date: 'medium' }}</dd>
+        </dl>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="wallet-detail__operation">
+      <mat-card-header>
+        <mat-card-title>Dépôt</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="depositForm" (ngSubmit)="submitDeposit()" class="wallet-detail__form">
+          <mat-form-field appearance="outline">
+            <mat-label>Montant</mat-label>
+            <input matInput type="number" formControlName="amount" min="0.01" />
+            @if (depositForm.controls.amount.hasError('min')) {
+              <mat-error>Le montant doit être positif</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Méthode</mat-label>
+            <mat-select formControlName="paymentMethod">
+              <mat-option value="WALLET_TARGET">Portefeuille source</mat-option>
+              <mat-option value="CREDIT_CARD">Carte bancaire</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <button mat-flat-button color="primary" type="submit" [disabled]="depositForm.invalid || depositLoading()">
+            @if (depositLoading()) {
+              <app-loader [inline]="true" [diameter]="20" />
+            } @else {
+              Créditer
+            }
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="wallet-detail__operation">
+      <mat-card-header>
+        <mat-card-title>Retrait</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="withdrawForm" (ngSubmit)="submitWithdraw()" class="wallet-detail__form">
+          <mat-form-field appearance="outline">
+            <mat-label>Montant</mat-label>
+            <input matInput type="number" formControlName="amount" min="0.01" />
+            @if (withdrawForm.controls.amount.hasError('min')) {
+              <mat-error>Le montant doit être positif</mat-error>
+            }
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            color="accent"
+            type="submit"
+            [disabled]="withdrawForm.invalid || withdrawLoading()"
+          >
+            @if (withdrawLoading()) {
+              <app-loader [inline]="true" [diameter]="20" />
+            } @else {
+              Débiter
+            }
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
 } @else if (loading()) {
   <app-loader />
 } @else if (errorMessage()) {

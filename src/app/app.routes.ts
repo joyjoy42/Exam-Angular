@@ -18,6 +18,15 @@ export const routes: Routes = [
         path: 'dashboard',
         loadComponent: () => import('@features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
       },
+      {
+        path: 'transfer',
+        loadComponent: () => import('@features/transfer/transfer.component').then((m) => m.TransferComponent),
+      },
+      {
+        path: 'transactions',
+        loadComponent: () =>
+          import('@features/transactions/transaction-history.component').then((m) => m.TransactionHistoryComponent),
+      },
     ],
   },
   {
