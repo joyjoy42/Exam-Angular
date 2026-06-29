@@ -1,0 +1,21 @@
+<mat-toolbar color="primary" class="shell-header">
+  <span class="shell-header__brand">BadWallet</span>
+
+  <nav class="shell-header__nav">
+    @for (link of navLinks(); track link.path) {
+      <a mat-button [routerLink]="link.path" routerLinkActive="shell-header__link--active">{{ link.label }}</a>
+    }
+  </nav>
+
+  <span class="shell-header__spacer"></span>
+
+  @if (showBalance()) {
+    <span class="shell-header__balance">{{ balanceStore.balance() | xof }}</span>
+  }
+
+  <span class="shell-header__role">{{ roleLabel() }}</span>
+
+  <button mat-icon-button (click)="logout()" aria-label="Se déconnecter" title="Se déconnecter">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>

@@ -1,0 +1,32 @@
+.shell-header {
+  &__brand {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-right: 1.5rem;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  &__link--active {
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  &__spacer {
+    flex: 1 1 auto;
+  }
+
+  &__balance {
+    font-weight: 600;
+    margin-right: 1rem;
+  }
+
+  &__role {
+    opacity: 0.85;
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+  }
+}

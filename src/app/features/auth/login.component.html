@@ -1,0 +1,52 @@
+<div class="login-page">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>BadWallet</mat-card-title>
+      <mat-card-subtitle>Choisissez votre espace pour continuer</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-button-toggle-group
+        class="login-card__toggle"
+        [value]="role()"
+        (change)="onRoleChange($event.value)"
+        aria-label="Choix de l'espace"
+      >
+        <mat-button-toggle value="CLIENT">Client</mat-button-toggle>
+        <mat-button-toggle value="AGENT">Agent de guichet</mat-button-toggle>
+      </mat-button-toggle-group>
+
+      @if (role() === 'CLIENT') {
+        <form [formGroup]="clientForm" (ngSubmit)="continueAsClient()" class="login-form">
+          <mat-form-field appearance="outline" class="login-form__field">
+            <mat-label>Numéro de téléphone</mat-label>
+            <input matInput formControlName="phoneNumber" placeholder="+221770000003" autocomplete="tel" />
+            @if (clientForm.controls.phoneNumber.hasError('required')) {
+              <mat-error>Le numéro est requis</mat-error>
+            }
+            @if (clientForm.controls.phoneNumber.hasError('phoneFormat')) {
+              <mat-error>Format invalide (8 à 15 chiffres, ex. +221770000003)</mat-error>
+            }
+          </mat-form-field>
+
+          @if (errorMessage()) {
+            <p class="login-form__error">{{ errorMessage() }}</p>
+          }
+
+          <button mat-flat-button color="primary" type="submit" [disabled]="clientForm.invalid || loading()">
+            @if (loading()) {
+              <app-loader [inline]="true" [diameter]="20" />
+            } @else {
+              Continuer
+            }
+          </button>
+        </form>
+      } @else {
+        <div class="login-form">
+          <p>Accès opérationnel pour la gestion des portefeuilles clients (création, dépôt, retrait, recherche).</p>
+          <button mat-flat-button color="primary" (click)="continueAsAgent()">Continuer en tant qu'agent</button>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -17,3 +17,8 @@ html {
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+// Toast colors (see shared/ui/toast/notification.service.ts)
+.app-snackbar-success { --mdc-snackbar-container-color: #2e7d32; --mdc-snackbar-supporting-text-color: #fff; }
+.app-snackbar-error { --mdc-snackbar-container-color: #b3261e; --mdc-snackbar-supporting-text-color: #fff; }
+.app-snackbar-info { --mdc-snackbar-container-color: #1565c0; --mdc-snackbar-supporting-text-color: #fff; }
