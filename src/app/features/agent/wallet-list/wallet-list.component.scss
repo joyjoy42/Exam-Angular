@@ -1,0 +1,36 @@
+.wallet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+  }
+
+  &__search-form {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  &__search-field {
+    flex: 1 1 auto;
+  }
+
+  &__table {
+    width: 100%;
+  }
+
+  &__empty {
+    padding: 1.5rem;
+    text-align: center;
+    opacity: 0.7;
+  }
+}

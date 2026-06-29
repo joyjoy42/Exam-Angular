@@ -1,0 +1,29 @@
+@if (wallet(); as w) {
+  <mat-card class="wallet-detail">
+    <mat-card-header>
+      <mat-card-title>{{ w.phoneNumber | phoneFormat }}</mat-card-title>
+      <mat-card-subtitle>{{ w.code }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <dl class="wallet-detail__grid">
+        <dt>Email</dt>
+        <dd>{{ w.email }}</dd>
+        <dt>Solde</dt>
+        <dd>{{ w.balance | xof }}</dd>
+        <dt>Devise</dt>
+        <dd>{{ w.currency }}</dd>
+        <dt>Créé le</dt>
+        <dd>{{ w.createdAt | date: 'medium' }}</dd>
+      </dl>
+    </mat-card-content>
+  </mat-card>
+} @else if (loading()) {
+  <app-loader />
+} @else if (errorMessage()) {
+  <mat-card>
+    <mat-card-content>
+      <p>{{ errorMessage() }}</p>
+      <a mat-button routerLink="/admin/wallets">Retour à la liste</a>
+    </mat-card-content>
+  </mat-card>
+}

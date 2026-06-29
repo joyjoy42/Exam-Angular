@@ -1,0 +1,19 @@
+.wallet-detail {
+  max-width: 480px;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+    margin: 0;
+
+    dt {
+      opacity: 0.7;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+}

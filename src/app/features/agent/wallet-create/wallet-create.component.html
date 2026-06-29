@@ -1,0 +1,67 @@
+<mat-card class="wallet-create">
+  <mat-card-header>
+    <mat-card-title>Nouveau client</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="wallet-create__form">
+      <mat-form-field appearance="outline">
+        <mat-label>Numéro de téléphone</mat-label>
+        <input matInput formControlName="phoneNumber" placeholder="+221770000099" autocomplete="tel" />
+        @if (form.controls.phoneNumber.hasError('required')) {
+          <mat-error>Le numéro est requis</mat-error>
+        }
+        @if (form.controls.phoneNumber.hasError('phoneFormat')) {
+          <mat-error>Format invalide (8 à 15 chiffres)</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.hasError('required')) {
+          <mat-error>L'email est requis</mat-error>
+        }
+        @if (form.controls.email.hasError('email')) {
+          <mat-error>Email invalide</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Code portefeuille</mat-label>
+        <input matInput formControlName="code" placeholder="WLT-0000099" />
+        @if (form.controls.code.hasError('required')) {
+          <mat-error>Le code est requis</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Solde initial</mat-label>
+        <input matInput type="number" formControlName="initialBalance" min="0" />
+        @if (form.controls.initialBalance.hasError('min')) {
+          <mat-error>Doit être positif ou nul</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Devise</mat-label>
+        <input matInput formControlName="currency" />
+      </mat-form-field>
+
+      @if (errorMessage()) {
+        <p class="wallet-create__error">{{ errorMessage() }}</p>
+      }
+
+      <div class="wallet-create__actions">
+        <a mat-button routerLink="/admin/wallets">Annuler</a>
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading()">
+          @if (loading()) {
+            <app-loader [inline]="true" [diameter]="20" />
+          } @else {
+            Créer le portefeuille
+          }
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
