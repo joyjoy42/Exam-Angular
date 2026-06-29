@@ -5,8 +5,10 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { WalletRepository } from '@domain/wallet/wallet.repository';
 import { TransactionRepository } from '@domain/transaction/transaction.repository';
+import { BillingRepository } from '@domain/billing/billing.repository';
 import { HttpWalletRepository } from '@infrastructure/wallet/http-wallet.repository';
 import { HttpTransactionRepository } from '@infrastructure/transaction/http-transaction.repository';
+import { HttpBillingRepository } from '@infrastructure/billing/http-billing.repository';
 import { errorInterceptor } from '@infrastructure/http/error.interceptor';
 
 import { routes } from './app.routes';
@@ -24,5 +26,6 @@ export const appConfig: ApplicationConfig = {
     // repository class and never knows the Http* implementation exists.
     { provide: WalletRepository, useClass: HttpWalletRepository },
     { provide: TransactionRepository, useClass: HttpTransactionRepository },
+    { provide: BillingRepository, useClass: HttpBillingRepository },
   ],
 };

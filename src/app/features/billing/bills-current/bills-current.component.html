@@ -1,0 +1,76 @@
+<div class="bills-current">
+  <h1>Factures impayées du mois</h1>
+
+  <mat-card class="bills-current__filter">
+    <mat-form-field appearance="outline">
+      <mat-label>Fournisseur</mat-label>
+      <mat-select [value]="supplierFilter()" (selectionChange)="onSupplierFilterChange($event.value)">
+        <mat-option value="ALL">Tous</mat-option>
+        <mat-option value="ISM">ISM</mat-option>
+        <mat-option value="WOYAFAL">WOYAFAL</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </mat-card>
+
+  <mat-card>
+    @if (loading()) {
+      <app-loader />
+    } @else if (filteredFactures().length === 0) {
+      <mat-card-content>
+        <p class="bills-current__empty">Aucune facture impayée pour ce filtre.</p>
+      </mat-card-content>
+    } @else {
+      <mat-card-content class="bills-current__list">
+        @for (facture of filteredFactures(); track facture.reference) {
+          <label class="bills-current__row">
+            <mat-checkbox
+              [checked]="selectedReferences().has(facture.reference)"
+              (change)="toggleSelection(facture.reference, $event.checked)"
+            />
+            <span class="bills-current__row-supplier">{{ facture.serviceName }}</span>
+            <span class="bills-current__row-period">{{ facture.periodMonth }}/{{ facture.periodYear }}</span>
+            <span class="bills-current__row-status">{{ facture.status | factureStatusLabel }}</span>
+            <span class="bills-current__row-amount">{{ facture.amountDue | xof }}</span>
+          </label>
+        }
+      </mat-card-content>
+
+      <mat-card-actions class="bills-current__actions">
+        @if (hasMixedSuppliersSelected()) {
+          <p class="bills-current__hint">Sélectionnez des factures d'un seul fournisseur à la fois.</p>
+        }
+        <span class="bills-current__total">Total sélectionné : {{ selectedTotal() | xof }}</span>
+        <button mat-flat-button color="primary" [disabled]="!canPaySelection() || paying()" (click)="paySelection()">
+          @if (paying()) {
+            <app-loader [inline]="true" [diameter]="20" />
+          } @else {
+            Payer la sélection
+          }
+        </button>
+      </mat-card-actions>
+    }
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Payer un montant libre</mat-card-title>
+      <mat-card-subtitle>Choisissez un fournisseur ci-dessus pour activer cette option</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="amountForm" (ngSubmit)="payAmount()" class="bills-current__amount-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Montant</mat-label>
+          <input matInput type="number" formControlName="amount" min="0.01" />
+        </mat-form-field>
+        <button
+          mat-flat-button
+          color="accent"
+          type="submit"
+          [disabled]="supplierFilter() === 'ALL' || amountForm.invalid || paying()"
+        >
+          Payer
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

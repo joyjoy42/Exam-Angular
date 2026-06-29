@@ -1,0 +1,65 @@
+.bills-current {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  &__filter {
+    max-width: 280px;
+  }
+
+  &__empty {
+    padding: 1.5rem;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+  }
+
+  &__row-amount {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  &__hint {
+    color: #b3261e;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  &__total {
+    font-weight: 600;
+    flex: 1 1 auto;
+  }
+
+  &__amount-form {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}

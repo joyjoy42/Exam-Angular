@@ -27,6 +27,10 @@ export const routes: Routes = [
         loadComponent: () =>
           import('@features/transactions/transaction-history.component').then((m) => m.TransactionHistoryComponent),
       },
+      {
+        path: 'bills',
+        loadChildren: () => import('@features/billing/billing.routes').then((m) => m.BILLING_ROUTES),
+      },
     ],
   },
   {
